@@ -1,0 +1,245 @@
+/* Cates Video — dark grey with a warm beige-orange accent
+   Colors:  background #212329 · panels #2c2e33 · text #eeeeee · accent #e8a467 */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #212329;
+  color: #eeeeee;
+  font-family: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: #e8a467;
+}
+
+/* ---------- Header (every page) — logo left, nav right, full window width ---------- */
+header {
+  padding: 1em 5%;
+}
+
+header::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+header img {
+  float: left;
+  width: 10em;
+}
+
+nav {
+  float: right;
+  margin-top: 0.3em;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  float: left;
+  margin-left: 0.5em;
+}
+
+/* Each nav link is a small box; on hover the box fills orange like a button */
+nav a {
+  display: inline-block;
+  padding: 0.5em 0.9em;
+  border-radius: 0.25em;
+  color: #eeeeee;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  font-size: 0.9em;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s ease;  /* smooth grow and shrink */
+}
+
+/* The page you're on: orange text */
+nav a[aria-current="page"] {
+  color: #e8a467;
+}
+
+/* Hovering any link: filled orange box, dark text, and it grows a little */
+nav a:hover {
+  background-color: #e8a467;
+  color: #1a1a1a;
+  transform: scale(1.06);
+}
+
+/* ---------- Banner (every page) — full-width photo under the header ---------- */
+/* The image stretches to the full window width and its height follows the photo's own shape */
+section img {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Main (every page) ---------- */
+main {
+  width: 90%;
+  max-width: 70em;
+  margin: 0 auto;
+  padding: 2em 0 3em;
+}
+
+main::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+h1 {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* Buttons: "View packages" on the home page and "Contact me" in each package box */
+main > p > a,
+main div a {
+  display: inline-block;
+  padding: 0.7em 1.6em;
+  background-color: #e8a467;
+  color: #ffffff;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  border-radius: 0.2em;
+  transition: transform 0.2s ease, background-color 0.2s ease;  /* smooth grow and shrink */
+}
+
+/* On hover the button grows a little; when the mouse leaves it eases back to normal size */
+main > p > a:hover,
+main div a:hover {
+  background-color: #d48f4f;
+  transform: scale(1.06);
+}
+
+/* ---------- Packages page: two offers side by side ---------- */
+main div {
+  float: left;
+  width: 48%;
+  margin-right: 4%;
+  position: relative;          /* lets the Contact me button sit at the bottom of the box */
+  min-height: 22em;            /* both boxes are at least this tall, so they match */
+  padding: 1.5em 1.5em 5.5em;  /* extra room at the bottom for the button */
+  background-color: #2c2e33;
+  border-radius: 0.75em;
+  box-shadow: 0 0.5em 1.5em rgba(0, 0, 0, 0.6);  /* soft drop shadow under each box */
+  overflow: hidden;                               /* keeps the hover shine inside the rounded box */
+}
+
+/* ---------- Glossy sheen on hover ---------- */
+/* A soft diagonal streak of light, parked just off the left edge until you hover */
+main div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.10) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+  pointer-events: none;
+}
+
+/* On hover: the streak sweeps across, and a faint gloss lights up the top of the box */
+main div:hover::before {
+  left: 130%;
+}
+
+main div:hover {
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 60%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14),  /* thin highlight along the top edge */
+              0 0.5em 1.5em rgba(0, 0, 0, 0.6);
+}
+
+/* Pin the Contact me button to the bottom-left of each box so they line up */
+main div p {
+  position: absolute;
+  left: 1.5em;
+  bottom: 1.5em;
+  margin: 0;
+}
+
+main div:last-of-type {
+  margin-right: 0;
+}
+
+main div h1 {
+  font-size: 1.4em;
+  margin-top: 0;
+}
+
+main div h1 span {
+  display: block;
+  color: #e8a467;
+  font-size: 1.3em;
+}
+
+main div li {
+  margin-bottom: 0.4em;
+}
+
+/* ---------- Footer (every page) ---------- */
+/* 2.5rem above and below the text makes the footer about 1 inch tall */
+footer {
+  background-color: #000000;
+  color: #ffffff;
+  text-align: center;
+  padding: 2.5rem 5%;
+  font-size: 0.8em;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ---------- Medium screens: text wraps more, so the boxes get taller ---------- */
+@media (max-width: 56em) {
+  main div {
+    min-height: 29em;
+  }
+}
+
+/* ---------- Phones and narrow screens ---------- */
+@media (max-width: 40em) {
+  header img {
+    float: none;
+    margin: 0 auto;
+  }
+
+  nav {
+    float: none;
+    margin-top: 1em;
+    text-align: center;
+  }
+
+  nav li {
+    float: none;
+    display: inline-block;
+    margin: 0 0.1em;
+  }
+
+  main div {
+    float: none;
+    width: 100%;
+    margin: 0 0 1.5em;
+    min-height: 0;
+  }
+}
